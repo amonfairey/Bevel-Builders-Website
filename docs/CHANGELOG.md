@@ -15,7 +15,7 @@ Baseline: `main` @ `0b01a6f` (2026-11-22). Audit: `docs/AUDIT-2026-12-23.md`. Te
 - **Brand-rule wording fixes (homepage):** "permitting handled in-house" became "permitting coordinated by Bevel"; "Our team executes the plan" became "Our trade partners carry out the plan under Amon's oversight"; "Fully Bonded" heading became "Licensed and Bonded".
 - **Estimator:** submissions now carry `form_name`, tab and a subject line ("Bevel website inquiry (estimator: kitchen)"); events added; copyright year 2025 to 2026. Calculation logic untouched.
 - **Mobile layout bug fixed on 15 pages:** the footer link row was ~22px wider than a phone screen, causing sideways scroll. Fixed in `site.css`.
-- `privacy.html`: phone link format only (`tel:9165724818` to `tel:+19165724818`). No wording changes.
+- `privacy.html`: phone link format; contact-form field list updated to the new fields; analytics and cookie sections rewritten (the old text claimed no analytics and a cookie notice that did not exist).
 
 ### Added
 - `site.js`: event helper, click_to_call, call-bar behavior, homepage form handler.
@@ -23,7 +23,7 @@ Baseline: `main` @ `0b01a6f` (2026-11-22). Audit: `docs/AUDIT-2026-12-23.md`. Te
 - `_redirects`: serves `/docs/*` as 404 so internal notes are not public.
 - `docs/`: audit, change log, test report, before/after screenshots.
 
-### Analytics events (defined; inactive until a GA4 ID is added)
+### Analytics events
 | Event | Fires when | Parameters (allowlist; nothing else is ever sent) |
 |---|---|---|
 | `click_to_call` | A visitor taps or clicks any `tel:` link. A tap is not a completed call. | `link_location` (nav, hero, contact, sticky, cta, estimator, form_error, form_success), `page_path` |
@@ -34,11 +34,8 @@ Baseline: `main` @ `0b01a6f` (2026-11-22). Audit: `docs/AUDIT-2026-12-23.md`. Te
 
 No names, phone numbers, emails, addresses or message text are passed to analytics. Test without sending anything: add `?bevel_debug=1` to any URL and watch the browser console.
 
-### To switch measurement on (needs Amon's approval first)
-1. Confirm whether a GA4 property already exists; do not create a second.
-2. Put its Measurement ID (`G-...`) in `GA_MEASUREMENT_ID` at the top of `site.js`.
-3. In the same release, update `privacy.html` sections 1, 5 and the "We do not use analytics tracking" sentence (draft wording in `docs/AUDIT-2026-12-23.md` item 1.4/1.5).
-4. Mark `generate_lead` and `estimator_email_request` as key events in GA4.
+### Measurement is ON in this batch (Dec 22, 2026)
+Amon supplied GA4 Measurement ID `G-GNBVZPZHNF` (existing Google Analytics account, no stream was connected before). It is set in `site.js` and only runs on bevelbuilders.com and www.bevelbuilders.com, so Netlify preview visits and tests never reach the property (this also means GA4 cannot be checked on the preview; check Realtime on the live site after merge). `privacy.html` was updated in the same change: contact-form field list, analytics and cookie sections, "Last updated: December 2026". Still to do in GA4 after merge: confirm the web stream receives data (Realtime), and mark `generate_lead` and `estimator_email_request` as key events.
 
 ### Rollback
 - Before merge: close the pull request. Nothing changes.

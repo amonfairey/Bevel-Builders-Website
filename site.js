@@ -8,17 +8,20 @@
   'use strict';
 
   /* ---- 1. Measurement ------------------------------------------------ */
-  // Paste the GA4 Measurement ID (looks like G-XXXXXXXXXX) here once Amon confirms
-  // the property. Leave empty and no analytics tag loads and no events are sent.
-  var GA_MEASUREMENT_ID = '';
+  // GA4 Measurement ID, supplied by Amon on 2026-12-22. Set to '' to switch analytics off.
+  var GA_MEASUREMENT_ID = 'G-GNBVZPZHNF';
 
   // Only these keys may ever be sent with an event. Anything else is dropped.
   var ALLOWED = ['form_name', 'project_type', 'link_location', 'page_path', 'error_type', 'estimator_tab'];
   var debug = /[?&]bevel_debug=1(&|$)/.test(location.search);
 
+  // Analytics runs only on the real site, so visits to Netlify preview copies and local
+  // tests never reach the live property.
+  var ANALYTICS_ON = !!GA_MEASUREMENT_ID && /^(www\.)?bevelbuilders\.com$/.test(location.hostname);
+
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
-  if (GA_MEASUREMENT_ID) {
+  if (ANALYTICS_ON) {
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_MEASUREMENT_ID);
@@ -34,7 +37,7 @@
       if (params[k] !== undefined && params[k] !== null && params[k] !== '') clean[k] = String(params[k]).slice(0, 60);
     });
     if (debug) console.log('[bevelTrack]', name, clean);
-    if (GA_MEASUREMENT_ID) gtag('event', name, clean);
+    if (ANALYTICS_ON) gtag('event', name, clean);
   };
 
   /* ---- 2. click_to_call ---------------------------------------------- */
