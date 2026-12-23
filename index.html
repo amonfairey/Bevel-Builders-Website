@@ -328,6 +328,7 @@ footer { background: var(--charcoal); color: var(--white); padding: 3rem 5% 1.5r
  ]
 }
 </script>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
@@ -340,6 +341,7 @@ footer { background: var(--charcoal); color: var(--white); padding: 3rem 5% 1.5r
     <li><a href="#process">Process</a></li>
     <li><a href="projects.html">Projects</a></li>
     <li><a href="estimator.html">Estimator</a></li>
+    <li><a href="tel:+19165724818" class="nav-phone" data-loc="nav">(916) 572-4818</a></li>
     <li><a href="#contact" class="nav-cta">Request Quote / Contact</a></li>
   </ul>
 </nav>
@@ -347,10 +349,11 @@ footer { background: var(--charcoal); color: var(--white); padding: 3rem 5% 1.5r
 <section class="hero">
   <div class="hero-content">
     <div class="hero-eyebrow">El Dorado Hills · Sacramento · Folsom · Roseville · Granite Bay</div>
-    <h1>An El Dorado Hills general contractor you can actually trust.</h1>
+    <h1>Residential Remodeling &amp; Home Additions in El Dorado Hills</h1>
     <p>Bevel Builders is a licensed general contractor bringing honesty, craftsmanship, and a partner who shows up — to every kitchen remodel, room addition, and bathroom renovation across Sacramento, El Dorado, and Placer Counties.</p>
     <div class="hero-actions">
       <a href="#contact" class="btn-primary">Request a Quote</a>
+      <a href="tel:+19165724818" class="btn-secondary btn-call" data-loc="hero">Call (916) 572-4818</a>
       <a href="projects.html" class="btn-secondary">View Our Projects</a>
     </div>
   </div>
@@ -371,7 +374,7 @@ footer { background: var(--charcoal); color: var(--white); padding: 3rem 5% 1.5r
     <div class="service-card">
       <div class="service-icon">📐</div>
       <h3>Design &amp; Planning</h3>
-      <p>Layout planning, material selection, and permitting handled in-house — from a rough idea to a buildable plan.</p>
+      <p>Layout planning, material selection, and permitting coordinated by Bevel — from a rough idea to a buildable plan.</p>
     </div>
     <div class="service-card">
       <div class="service-icon">🔨</div>
@@ -415,7 +418,7 @@ footer { background: var(--charcoal); color: var(--white); padding: 3rem 5% 1.5r
       <div class="timeline-step">
         <div class="step-mark">16″ — Build</div>
         <h4>Construction</h4>
-        <p>Our team executes the plan with regular updates, so you're never wondering what's happening next.</p>
+        <p>Our trade partners carry out the plan under Amon's oversight, with regular updates, so you're never wondering what's happening next.</p>
       </div>
       <div class="timeline-step">
         <div class="step-mark">24″ — Finish</div>
@@ -448,7 +451,7 @@ footer { background: var(--charcoal); color: var(--white); padding: 3rem 5% 1.5r
     </div>
     <div class="why-card">
       <div class="num">Licensed · Bonded · General Liability Insured</div>
-      <h3>Fully Bonded, CA Lic. #1113839</h3>
+      <h3>Licensed and Bonded, CA Lic. #1113839</h3>
       <p>Licensed (CSLB #1113839), bonded, and carries general liability insurance. Every trade partner is vetted for skill and character — no subpar finishes, no excuses.</p>
     </div>
     <div class="why-card">
@@ -519,30 +522,104 @@ footer { background: var(--charcoal); color: var(--white); padding: 3rem 5% 1.5r
       <div class="section-eyebrow">Get In Touch</div>
       <h2>Request an Estimate</h2>
       <p class="section-sub">Tell us about your project and we'll get back to you within one business day with next steps and a no-obligation consultation.</p>
-      <p class="privacy-note">📋 No spam. No drip campaigns. No "just checking in!" emails from a robot named Dave. We only collect what you send us, we only use it to call you back, and we definitely don't sell it to anyone. The form also has built-in bot filtering — so if you <em>are</em> a bot, congratulations on reading this far, but it won't work. We build things for humans. 🤝</p>
+      <p class="privacy-note">We use what you send only to respond to your project inquiry. We do not sell it or add you to mailing lists. <a href="privacy.html">Privacy policy</a>.</p>
       <div class="contact-detail">
-        <div><strong>Phone</strong> (916) 572-4818</div>
+        <div><strong>Phone</strong> <a href="tel:+19165724818" data-loc="contact">(916) 572-4818</a></div>
         <div><strong>Service Area</strong> Sacramento, El Dorado &amp; Placer Counties</div>
         <div><strong>License</strong> CA General Contractor #1113839</div>
         <div><strong>Hours</strong> Monday – Friday</div>
       </div>
     </div>
-    <form class="contact-form">
+    <form class="contact-form" id="inquiryForm" action="https://formspree.io/f/mjgelgzo" method="POST">
+      <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+      <input type="hidden" name="_subject" value="Bevel website inquiry (homepage form)">
+      <input type="hidden" name="form_name" value="homepage_inquiry">
+      <div class="hp-field" aria-hidden="true">
+        <label for="website">Leave this field empty</label>
+        <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off">
+      </div>
       <div class="form-group">
         <label for="name">Name*</label>
-        <input type="text" id="name" name="name" required>
+        <input type="text" id="name" name="name" autocomplete="name" required>
+      </div>
+      <p class="form-hint">Give a phone number, an email, or both.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="project_city">Project city</label>
+          <select id="project_city" name="project_city">
+            <option value="">Select</option>
+            <option>El Dorado Hills</option>
+            <option>Folsom</option>
+            <option>Roseville</option>
+            <option>Granite Bay</option>
+            <option>Cameron Park</option>
+            <option>Sacramento</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="project_type">Project type</label>
+          <select id="project_type" name="project_type">
+            <option value="">Select</option>
+            <option>Kitchen remodel</option>
+            <option>Bathroom remodel</option>
+            <option>Room addition</option>
+            <option>ADU</option>
+            <option>Whole-home renovation</option>
+            <option>Other</option>
+          </select>
+        </div>
       </div>
       <div class="form-group">
-        <label for="email">Email*</label>
-        <input type="email" id="email" name="email" required>
-      </div>
-      <div class="form-group">
-        <label for="phone">Phone*</label>
-        <input type="tel" id="phone" name="phone" required>
-      </div>
-      <div class="form-group">
-        <label for="message">Message*</label>
+        <label for="message">About your project*</label>
         <textarea id="message" name="message" rows="4" required></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="timeline">Timeline <span class="opt">(optional)</span></label>
+          <select id="timeline" name="timeline">
+            <option value="">Select</option>
+            <option>As soon as possible</option>
+            <option>Within 3 months</option>
+            <option>3 to 6 months</option>
+            <option>More than 6 months</option>
+            <option>Just exploring</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="budget">Budget range <span class="opt">(optional)</span></label>
+          <select id="budget" name="budget_range">
+            <option value="">Select</option>
+            <option>Under $50,000</option>
+            <option>$50,000 to $100,000</option>
+            <option>$100,000 to $250,000</option>
+            <option>Over $250,000</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="heard_from">How did you hear about Bevel? <span class="opt">(optional)</span></label>
+        <select id="heard_from" name="heard_from">
+          <option value="">Select</option>
+          <option>Google search</option>
+          <option>Referral from a friend or neighbor</option>
+          <option>Instagram</option>
+          <option>Nextdoor</option>
+          <option>Houzz</option>
+          <option>Saw a job site or yard sign</option>
+          <option>Other</option>
+        </select>
       </div>
       <button type="submit" class="form-submit">Send Message</button>
     </form>
@@ -601,5 +678,7 @@ footer { background: var(--charcoal); color: var(--white); padding: 3rem 5% 1.5r
   });
 </script>
 
+<a class="call-bar" href="tel:+19165724818" data-loc="sticky">Call Amon: (916) 572-4818</a>
+<script src="site.js" defer></script>
 </body>
 </html>
