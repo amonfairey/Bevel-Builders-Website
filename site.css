@@ -1,0 +1,66 @@
+/* Shared additions: click-to-call, mobile call bar, inquiry form states.
+   Brand: green #2E624B, tan #DDD1A9 / #EDE5CC, black. Font: Antic Slab + DM Sans. */
+
+/* Phone link in the top nav */
+.nav-links a.nav-phone {
+  color: var(--green, #2E624B); font-weight: 600; letter-spacing: 0.02em;
+  text-transform: none; white-space: nowrap; font-size: 0.95rem;
+}
+.nav-links a.nav-phone:hover { color: var(--charcoal, #1a1a1a); }
+@media (min-width: 769px) and (max-width: 1100px) {
+  .nav-links { gap: 1.3rem !important; }
+  .nav-links a { letter-spacing: 0.06em !important; }
+}
+
+/* "or call" lines under existing calls to action */
+.project-cta .cta-call { margin: 1.1rem 0 0; font-size: 0.95rem; opacity: 1; }
+.project-cta .cta-call a { color: #fff; font-weight: 600; text-decoration: underline; }
+.est-call { display: inline-block; margin-left: 0.9rem; font-size: 0.9rem; }
+.est-call a { color: var(--green, #2E624B); font-weight: 600; }
+.hero-actions .btn-call { white-space: nowrap; }
+.contact-detail a { color: var(--green, #2E624B); font-weight: 600; }
+
+/* Mobile call bar: phones only, hides itself while a form field has focus */
+.call-bar { display: none; }
+@media (max-width: 768px) {
+  .call-bar {
+    display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    background: var(--green, #2E624B); color: #fff; text-decoration: none;
+    padding: 0.85rem 1rem; font-weight: 600; font-size: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.25);
+    padding-bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px));
+  }
+  .call-bar:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+  body.has-call-bar footer { padding-bottom: 5rem; }
+  body.call-bar-hidden .call-bar { display: none; }
+}
+
+/* Inquiry form */
+.form-group select {
+  width: 100%; padding: 0.75rem 0.9rem; border: 1px solid var(--border, #C2B48A); border-radius: 3px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.95rem; background: var(--tan-light, #EDE5CC);
+  color: var(--black, #000);
+}
+.form-group select:focus { outline: 2px solid var(--green, #2E624B); outline-offset: 1px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 540px) { .form-row { grid-template-columns: 1fr; } }
+.form-group .opt { text-transform: none; letter-spacing: 0; font-weight: 400; color: #555; }
+.form-hint { font-size: 0.82rem; color: #555; margin: 0 0 1rem; }
+.hp-field { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+.form-status { margin: 0 0 1rem; font-size: 0.95rem; }
+.form-status:empty { display: none; }
+.form-status.err { color: #8a1c1c; background: #f8e9e7; border: 1px solid #d9a9a3; padding: 0.7rem 0.9rem; border-radius: 3px; }
+.form-status.ok { color: #1f4a38; }
+.form-status a { color: inherit; font-weight: 600; }
+.form-submit[disabled] { opacity: 0.65; cursor: wait; }
+.form-success { padding: 1rem 0; }
+.form-success h3 { font-family: 'Antic Slab', serif; font-size: 1.5rem; margin-bottom: 0.6rem; color: var(--green, #2E624B); }
+.form-success p { margin-bottom: 0.8rem; }
+.form-success a { color: var(--green, #2E624B); font-weight: 600; }
+
+/* Fix: footer link row overflowed phone screens by ~20px on every page, causing
+   sideways scroll and pushing fixed elements partly off-screen. */
+@media (max-width: 768px) {
+  .footer-links { flex-wrap: wrap; gap: 0.6rem 1.4rem !important; }
+}

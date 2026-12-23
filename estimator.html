@@ -456,6 +456,7 @@ footer {
 <meta property="og:url" content="https://bevelbuilders.com/estimator.html">
 <meta property="og:image" content="https://bevelbuilders.com/edh-kitchen-remodel-after-2.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
@@ -471,6 +472,7 @@ footer {
     <li><a href="index.html#process">Process</a></li>
     <li><a href="projects.html">Projects</a></li>
     <li><a href="estimator.html">Estimator</a></li>
+    <li><a href="tel:+19165724818" class="nav-phone" data-loc="nav">(916) 572-4818</a></li>
     <li><a href="index.html#contact" class="nav-cta">Request Quote</a></li>
   </ul>
 </nav>
@@ -673,7 +675,7 @@ footer {
       </div>
 
       <div class="cta-row" style="margin-top:1rem;">
-        <a href="index.html#contact" class="btn-primary">Talk to Us About Your Kitchen</a>
+        <a href="index.html#contact" class="btn-primary">Talk to Us About Your Kitchen</a> <span class="est-call">or call <a href="tel:+19165724818" data-loc="estimator">(916) 572-4818</a></span>
       </div>
     </aside>
   </div>
@@ -753,7 +755,7 @@ footer {
         <p class="result-disclaimer">Planning range only — not a quote. Final cost depends on existing conditions, layout changes, and your specific selections.</p>
       </div>
       <div class="cta-row" style="margin-top:1rem;">
-        <a href="index.html#contact" class="btn-primary">Talk to Us About Your Bathroom</a>
+        <a href="index.html#contact" class="btn-primary">Talk to Us About Your Bathroom</a> <span class="est-call">or call <a href="tel:+19165724818" data-loc="estimator">(916) 572-4818</a></span>
       </div>
     </aside>
   </div>
@@ -828,7 +830,7 @@ footer {
         <p class="result-disclaimer">ADU and addition costs vary significantly by site, municipality permitting fees, and existing conditions. These ranges reflect typical Sacramento-area projects as of 2024–2025.</p>
       </div>
       <div class="cta-row" style="margin-top:1rem;">
-        <a href="index.html#contact" class="btn-primary">Discuss Your ADU or Addition</a>
+        <a href="index.html#contact" class="btn-primary">Discuss Your ADU or Addition</a> <span class="est-call">or call <a href="tel:+19165724818" data-loc="estimator">(916) 572-4818</a></span>
       </div>
     </aside>
   </div>
@@ -903,7 +905,7 @@ footer {
         <p class="result-disclaimer">New construction cost per square foot varies widely by design complexity, lot conditions, and current labor markets. These ranges reflect Sacramento-area custom home builds as of 2024–2025 and do not include land.</p>
       </div>
       <div class="cta-row" style="margin-top:1rem;">
-        <a href="index.html#contact" class="btn-primary">Start Your Custom Home Conversation</a>
+        <a href="index.html#contact" class="btn-primary">Start Your Custom Home Conversation</a> <span class="est-call">or call <a href="tel:+19165724818" data-loc="estimator">(916) 572-4818</a></span>
       </div>
     </aside>
   </div>
@@ -921,7 +923,7 @@ footer {
 <!-- FOOTER -->
 <footer>
   <img class="footer-logo-img" src="logo.png" alt="Bevel Builders, Inc.">
-  <span class="footer-copy">© 2025 Bevel Builders, Inc. · CA License #1113839 · Licensed · Bonded · General Liability Insured · Serving Sacramento, El Dorado &amp; Placer Counties</span>
+  <span class="footer-copy">© 2026 Bevel Builders, Inc. · CA License #1113839 · Licensed · Bonded · General Liability Insured · Serving Sacramento, El Dorado &amp; Placer Counties</span>
   <div class="footer-social">
     <a href="https://www.instagram.com/bevelbuilders/" target="_blank" rel="noopener" aria-label="Instagram">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1353,26 +1355,49 @@ function sendEstimate(emailId, errId, totalId) {
   }
 
   const estimate = document.getElementById(totalId).textContent;
+  const tabName = { k: 'kitchen', b: 'bath', a: 'adu', n: 'newbuild' }[totalId.charAt(0)] || 'unknown';
 
   fetch('https://formspree.io/f/mjgelgzo', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify({ email: val, estimate: estimate, message: 'Estimator lead — ' + estimate })
+    body: JSON.stringify({
+      email: val, estimate: estimate, message: 'Estimator lead — ' + estimate,
+      _subject: 'Bevel website inquiry (estimator: ' + tabName + ')',
+      form_name: 'estimator', estimator_tab: tabName, source_page: location.pathname
+    })
   })
   .then(function(r) {
     if (r.ok) {
+      if (window.bevelTrack) window.bevelTrack('estimator_email_request', { form_name: 'estimator', estimator_tab: tabName });
       errEl.className = 'send-ok';
       errEl.textContent = 'On its way — we\'ll follow up within a business day.';
     } else {
+      if (window.bevelTrack) window.bevelTrack('contact_form_error', { form_name: 'estimator', estimator_tab: tabName, error_type: 'server' });
       errEl.className = 'send-err';
       errEl.textContent = 'Something went wrong. Try again or call us directly.';
     }
   })
   .catch(function() {
+    if (window.bevelTrack) window.bevelTrack('contact_form_error', { form_name: 'estimator', estimator_tab: tabName, error_type: 'network' });
     errEl.className = 'send-err';
     errEl.textContent = 'Could not send. Try again or call (916) 572-4818.';
   });
 }
+
+/* Usage metric (not a lead): fires once per tab per page view, the first time the
+   visitor's own input changes that tab's range. Initial page-load values do not count. */
+(function () {
+  var seen = {};
+  [['k-total','kitchen'],['b-total','bath'],['a-total','adu'],['n-total','newbuild']].forEach(function (p) {
+    var el = document.getElementById(p[0]);
+    if (!el || !window.MutationObserver) return;
+    new MutationObserver(function () {
+      if (seen[p[1]] || !/\d/.test(el.textContent)) return;
+      seen[p[1]] = true;
+      if (window.bevelTrack) window.bevelTrack('estimator_complete', { estimator_tab: p[1] });
+    }).observe(el, { childList: true, characterData: true, subtree: true });
+  });
+})();
 
 function clearSendErr(errId) {
   var el = document.getElementById(errId);
@@ -1380,5 +1405,6 @@ function clearSendErr(errId) {
   el.textContent = '';
 }
 </script>
+<script src="site.js" defer></script>
 </body>
 </html>
